@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo Telar Norte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday: a friendly shop catalogue for a knitwear maker in Atuntaqui
+   IDEA a woven Andean textile: stripes of fuchsia, saffron and green frame the shop
+   PICTURE the product grid itself, each garment drawn in its own colours and stripes
+   COLOUR white ground, fuchsia #c8175d leading, deep green #0e5a47 support, saffron #f2a900 accent
+   TYPE Outfit 800 display + Inter text
+   LAYOUT stripe band with shop name on top, filters, grid of products, sticky cart on the right (bottom bar on phone) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#1b1418,#f4eef1);--soft:light-dark(#6b5c64,#b9aab2);--line:light-dark(#eadfe4,#2c242a);--card:light-dark(#fbf6f8,#1b171b);--fu:#c8175d;--gr:light-dark(#0e5a47,#3fb08f);--sa:#f2a900;--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.weave{height:22px;background:repeating-linear-gradient(90deg,var(--fu) 0 28px,var(--sa) 28px 40px,var(--gr) 40px 68px,var(--sa) 68px 80px)}
+.weave.thin{height:8px}
+.top{background:var(--fu);color:#fff;padding:clamp(24px,4vw,44px) max(5vw,16px)}
+.top-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.top p{margin:8px 0 0;max-width:52ch;font-size:17px;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px}
+.fact{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-weight:500;white-space:nowrap;font-size:15px}
+.sample{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px) 0;color:var(--soft);font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 120px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--gr);border-color:var(--gr);color:#fff}
+.search{flex:1 1 200px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+:focus-visible{outline:3px solid var(--sa);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:1/1;display:block;width:100%}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.item h3{font-size:19px;font-weight:700}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.price{font-family:Outfit,sans-serif;font-weight:800;font-size:22px;white-space:nowrap}
+.tag{font-size:13px;color:var(--soft)}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sz{min-width:44px;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:14px}
+.sz[aria-pressed=true]{border-color:var(--fu);background:var(--fu);color:#fff}
+.add{margin-top:auto;min-height:46px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.add:active{transform:translateY(1px)}
+.empty{padding:40px 10px;color:var(--soft);text-align:center}
+.cart{position:sticky;top:16px;border:1.5px solid var(--line);border-radius:20px;background:var(--bg);overflow:hidden}
+.cart-h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 10px}
+.cart-h h2{font-size:24px}
+.count{background:var(--sa);color:#1b1418;font-weight:700;border-radius:999px;padding:2px 10px;font-size:14px}
+.lines{list-style:none;margin:0;padding:0 18px;max-height:300px;overflow:auto}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.line b{font-weight:600}
+.line small{color:var(--soft);font-size:13px}
+.qty{display:flex;align-items:center;gap:6px;grid-row:span 2;align-self:center}
+.qty button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.qty span{min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+.none{padding:6px 18px 14px;color:var(--soft);font-size:15px}
+.form{padding:12px 18px 18px;display:grid;gap:10px;border-top:1px solid var(--line)}
+.form label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.form input,.form select{min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.total strong{font-family:Outfit,sans-serif;font-size:30px;white-space:nowrap}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;font-size:17px}
+.wa[aria-disabled=true]{opacity:.45;pointer-events:none}
+.wa svg{width:22px;height:22px}
+.note{font-size:13px;color:var(--soft);margin:0}
+details{font-size:14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;margin:8px 0}
+.copy{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.mobile{display:none}
+footer{border-top:1px solid var(--line)}
+.foot{max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 30px;display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--soft);font-size:14px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.cart{position:static}.mobile{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1.5px solid var(--line);gap:12px;align-items:center;justify-content:space-between}.mobile a{flex:0 1 auto;padding:0 18px;min-height:48px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.body{padding:12px}.item h3{font-size:16px}.price{font-size:19px}.sz{min-width:38px}}
+@media(prefers-reduced-motion:no-preference){.item{transition:transform .2s}.item.pop{transform:scale(1.03)}}
+</style>
+</head>
+<body>
+<div class="weave"></div>
+<header class="top">
+  <div class="top-in">
+    <div>
+      <h1>Telar Norte</h1>
+      <p>Ropa tejida en Atuntaqui. Escoge, arma tu pedido y envíalo por WhatsApp. Te respondemos en minutos.</p>
+    </div>
+    <div class="facts">
+      <span class="fact">Envíos a todo Ecuador</span>
+      <span class="fact">Retiro en Atuntaqui</span>
+      <span class="fact">Pago por transferencia</span>
+    </div>
+  </div>
+</header>
+<div class="weave thin"></div>
+<p class="sample">Demo: negocio, productos y precios son de ejemplo. Los pedidos de prueba llegan al WhatsApp del desarrollador.</p>
+
+<main class="wrap">
+  <section aria-label="Productos">
+    <div class="bar">
+      <div class="chips" id="cats"></div>
+      <input id="q" class="search" type="search" placeholder="Buscar: buzo, saco, bufanda…" aria-label="Buscar productos">
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <aside class="cart" id="cart" aria-label="Tu pedido">
+    <div class="cart-h"><h2>Tu pedido</h2><span class="count" id="count">0</span></div>
+    <ul class="lines" id="lines"></ul>
+    <p class="none" id="none">Todavía no agregas nada. Toca “Agregar” en un producto.</p>
+    <div class="form">
+      <label for="name">Tu nombre<input id="name" autocomplete="name" placeholder="Ej. María Pérez"></label>
+      <label for="city">Entrega
+        <select id="city">
+          <option value="Retiro en el local (Atuntaqui)">Retiro en el local (Atuntaqui)</option>
+          <option value="Envío Imbabura">Envío dentro de Imbabura (+$2,50)</option>
+          <option value="Envío resto del país">Envío resto del país (+$5,00)</option>
+        </select>
+      </label>
+      <div class="total"><span>Total</span><strong id="total">$0,00</strong></div>
+      <a class="wa" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
+        Enviar pedido por WhatsApp
+      </a>
+      <p class="note">Se abre WhatsApp con el pedido ya escrito, al número 098 430 5655.</p>
+      <details>
+        <summary>Ver el mensaje que se envía</summary>
+        <pre id="msg"></pre>
+        <button class="copy" id="copy" type="button">Copiar mensaje</button>
+      </details>
+    </div>
+  </aside>
+</main>
+
+<div class="mobile" id="mbar">
+  <div><div class="tag" id="mcount">0 prendas</div><strong class="price" id="mtotal">$0,00</strong></div>
+  <a class="wa" href="#cart">Ver pedido</a>
+</div>
+
+<div class="weave thin"></div>
+<footer>
+  <div class="foot">
+    <span>Telar Norte · Calle de ejemplo y Av. Julio Miguel Aráuz, Atuntaqui</span>
+    <span>WhatsApp 098 430 5655</span>
+    <span>Lunes a sábado, 9:00 a 18:00</span>
+  </div>
+</footer>
+
+<script>
+{
+const PHONE='593984305655';
+const P=[
+ {id:1,n:'Saco cuello alto',c:'Sacos',p:24.9,k:'sweater',a:'#c8175d',b:'#f2a900',s:['S','M','L','XL']},
+ {id:2,n:'Buzo con capucha',c:'Buzos',p:19.5,k:'hoodie',a:'#0e5a47',b:'#ffffff',s:['S','M','L','XL']},
+ {id:3,n:'Saco rayas andinas',c:'Sacos',p:27,k:'sweater',a:'#2b2d42',b:'#e85d75',s:['M','L','XL']},
+ {id:4,n:'Bufanda tejida',c:'Accesorios',p:9.9,k:'scarf',a:'#f2a900',b:'#c8175d',s:['Única']},
+ {id:5,n:'Camiseta algodón',c:'Camisetas',p:7.5,k:'tee',a:'#3a86c8',b:'#ffffff',s:['S','M','L','XL']},
+ {id:6,n:'Buzo niño',c:'Niños',p:13.9,k:'hoodie',a:'#f28c28',b:'#0e5a47',s:['4','6','8','10']},
+ {id:7,n:'Gorro de lana',c:'Accesorios',p:6.5,k:'beanie',a:'#c8175d',b:'#ffffff',s:['Única']},
+ {id:8,n:'Camiseta niño',c:'Niños',p:5.9,k:'tee',a:'#f2a900',b:'#c8175d',s:['4','6','8','10']},
+ {id:9,n:'Chompa abierta',c:'Sacos',p:29.9,k:'cardigan',a:'#7a4b2a',b:'#f2a900',s:['S','M','L']}
+];
+const SHIP={'Retiro en el local (Atuntaqui)':0,'Envío Imbabura':2.5,'Envío resto del país':5};
+const $=id=>document.getElementById(id);
+const money=v=>'$'+v.toFixed(2).replace('.',',');
+let cat='Todo',cart=[],pick={};
+try{cart=JSON.parse(localStorage.getItem('tn-cart')||'[]')}catch(e){cart=[]}
+if(!cart.length)cart=[{id:1,s:'M',q:1},{id:4,s:'Única',q:2}];
+P.forEach(x=>pick[x.id]=x.s[Math.min(1,x.s.length-1)]);
+
+const stripes=(b,y,h,w)=>`<g fill="${b}"><rect x="0" y="${y}" width="${w}" height="${h}"/><rect x="0" y="${y+h*2}" width="${w}" height="${h*.6}"/></g>`;
+function art(x){
+  const shade='rgba(0,0,0,.16)',light='rgba(255,255,255,.22)';
+  let body='';
+  if(x.k==='sweater'||x.k==='cardigan'||x.k==='hoodie'){
+    body=`<clipPath id="c${x.id}"><path d="M70 62 L50 70 L22 132 L42 140 L62 104 L62 176 L138 176 L138 104 L158 140 L178 132 L150 70 L130 62 Q100 80 70 62Z"/></clipPath>
+    <g clip-path="url(#c${x.id})"><rect width="200" height="200" fill="${x.a}"/>${stripes(x.b,118,8,200)}<rect x="100" width="100" height="200" fill="${shade}"/><rect x="0" y="166" width="200" height="10" fill="${shade}"/><rect x="20" y="124" width="200" height="8" fill="${shade}" transform="rotate(0)"/></g>`;
+    if(x.k==='hoodie')body+=`<path d="M72 62 Q100 30 128 62 Q100 84 72 62Z" fill="${x.a}"/><path d="M80 62 Q100 44 120 62 Q100 76 80 62Z" fill="${shade}"/><path d="M94 76 L92 100 M106 76 L108 100" stroke="${x.b}" stroke-width="3" stroke-linecap="round"/><rect x="78" y="134" width="44" height="22" rx="6" fill="${shade}"/>`;
+    else if(x.k==='cardigan')body+=`<path d="M100 72 L100 176" stroke="${shade}" stroke-width="5"/><g fill="${x.b}"><circle cx="108" cy="96" r="3.5"/><circle cx="108" cy="120" r="3.5"/><circle cx="108" cy="144" r="3.5"/></g><path d="M70 62 Q86 74 100 108 Q114 74 130 62" fill="none" stroke="${shade}" stroke-width="5"/>`;
+    else body+=`<path d="M78 52 Q100 66 122 52 L126 64 Q100 82 74 64Z" fill="${x.a}"/><path d="M78 56 Q100 70 122 56" fill="none" stroke="${shade}" stroke-width="4"/>`;
+    body+=`<path d="M62 104 L62 176" stroke="${light}" stroke-width="3"/>`;
+  }else if(x.k==='tee'){
+    body=`<clipPath id="c${x.id}"><path d="M72 58 L40 72 L26 104 L52 114 L60 100 L60 172 L140 172 L140 100 L148 114 L174 104 L160 72 L128 58 Q100 78 72 58Z"/></clipPath>
+    <g clip-path="url(#c${x.id})"><rect width="200" height="200" fill="${x.a}"/><rect x="100" width="100" height="200" fill="${shade}"/><circle cx="100" cy="122" r="18" fill="${x.b}" opacity=".9"/></g><path d="M80 60 Q100 74 120 60" fill="none" stroke="${shade}" stroke-width="4"/>`;
+  }else if(x.k==='scarf'){
+    body=`<clipPath id="c${x.id}"><path d="M60 40 Q100 70 140 40 L150 58 Q118 84 116 90 L124 170 L98 172 L94 92 Q70 80 50 58Z"/></clipPath>
+    <g clip-path="url(#c${x.id})"><rect width="200" height="200" fill="${x.a}"/>${[0,1,2,3,4,5].map(i=>`<rect x="0" y="${70+i*18}" width="200" height="6" fill="${x.b}"/>`).join('')}<rect x="110" width="90" height="200" fill="${shade}"/></g><g stroke="${x.a}" stroke-width="3">${[0,1,2,3,4,5].map(i=>`<line x1="${99+i*4.6}" y1="172" x2="${98+i*4.6}" y2="186"/>`).join('')}</g>`;
+  }else{
+    body=`<clipPath id="c${x.id}"><path d="M48 140 Q46 60 100 56 Q154 60 152 140Z"/></clipPath>
+    <g clip-path="url(#c${x.id})"><rect width="200" height="200" fill="${x.a}"/>${stripes(x.b,96,7,200)}<rect x="100" width="100" height="200" fill="${shade}"/></g><rect x="42" y="128" width="116" height="26" rx="8" fill="${x.a}"/><rect x="42" y="128" width="116" height="26" rx="8" fill="${shade}"/><circle cx="100" cy="48" r="13" fill="${x.b}"/>`;
+  }
+  return `<svg class="pic" viewBox="0 0 200 200" role="img" aria-label="${x.n}"><rect width="200" height="200" fill="color-mix(in srgb, ${x.a} 14%, var(--card))"/><ellipse cx="100" cy="186" rx="64" ry="7" fill="rgba(0,0,0,.1)"/>${body}</svg>`;
+}
+
+function renderCats(){
+  const cats=['Todo',...new Set(P.map(x=>x.c))];
+  $('cats').innerHTML=cats.map(c=>`<button class="chip" type="button" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+}
+function renderGrid(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=P.filter(x=>(cat==='Todo'||x.c===cat)&&(x.n+' '+x.c).toLowerCase().includes(q));
+  $('grid').innerHTML=list.length?list.map(x=>`<article class="item" id="it${x.id}">${art(x)}
+   <div class="body"><div class="meta"><h3>${x.n}</h3></div>
+   <div class="meta"><span class="price">${money(x.p)}</span><span class="tag">${x.c}</span></div>
+   <div class="sizes" role="group" aria-label="Talla">${x.s.map(s=>`<button class="sz" type="button" data-id="${x.id}" data-s="${s}" aria-pressed="${pick[x.id]===s}">${s}</button>`).join('')}</div>
+   <button class="add" type="button" data-add="${x.id}">Agregar</button></div></article>`).join('')
+   :`<p class="empty">No hay productos con “${q.replace(/[&<>"']/g,'')}”. Prueba otra palabra.</p>`;
+}
+function message(){
+  const ship=SHIP[$('city').value]||0;
+  const sub=cart.reduce((t,l)=>t+P.find(x=>x.id===l.id).p*l.q,0);
+  const name=$('name').value.trim()||'(sin nombre)';
+  const rows=cart.map(l=>{const x=P.find(y=>y.id===l.id);return `• ${l.q} x ${x.n} (talla ${l.s}) = ${money(x.p*l.q)}`});
+  return {sub,ship,total:sub+ship,text:`Hola Telar Norte, quiero hacer este pedido:\n\n${rows.join('\n')}\n\nSubtotal: ${money(sub)}\nEntrega: ${$('city').value}${ship?` (${money(ship)})`:''}\nTOTAL: ${money(sub+ship)}\n\nNombre: ${name}`};
+}
+function renderCart(){
+  const n=cart.reduce((t,l)=>t+l.q,0);
+  $('count').textContent=n;
+  $('none').style.display=cart.length?'none':'block';
+  $('lines').innerHTML=cart.map((l,i)=>{const x=P.find(y=>y.id===l.id);return `<li class="line"><b>${x.n}</b>
+   <div class="qty"><button type="button" data-d="${i}" aria-label="Quitar uno">−</button><span>${l.q}</span><button type="button" data-u="${i}" aria-label="Agregar uno">+</button></div>
+   <small>Talla ${l.s} · ${money(x.p*l.q)}</small></li>`}).join('');
+  const m=message();
+  $('total').textContent=money(cart.length?m.total:0);
+  $('mtotal').textContent=money(cart.length?m.total:0);
+  $('mcount').textContent=n+(n===1?' prenda':' prendas');
+  $('msg').textContent=cart.length?m.text:'Agrega productos para ver el mensaje.';
+  const a=$('send');
+  a.href=cart.length?`https://wa.me/${PHONE}?text=${encodeURIComponent(m.text)}`:'#';
+  a.setAttribute('aria-disabled',cart.length?'false':'true');
+  try{localStorage.setItem('tn-cart',JSON.stringify(cart))}catch(e){}
+}
+
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;renderCats();renderGrid()});
+$('q').addEventListener('input',renderGrid);
+$('grid').addEventListener('click',e=>{
+  const s=e.target.closest('[data-s]');
+  if(s){pick[s.dataset.id]=s.dataset.s;s.parentElement.querySelectorAll('.sz').forEach(b=>b.setAttribute('aria-pressed',b===s));return}
+  const a=e.target.closest('[data-add]');
+  if(a){const id=+a.dataset.add,sz=pick[id];const l=cart.find(c=>c.id===id&&c.s===sz);l?l.q++:cart.push({id,s:sz,q:1});renderCart();
+    const it=$('it'+id);it.classList.add('pop');setTimeout(()=>it.classList.remove('pop'),200);a.textContent='Agregado ✓';setTimeout(()=>a.textContent='Agregar',900)}
+});
+$('lines').addEventListener('click',e=>{
+  const u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]');
+  if(u)cart[+u.dataset.u].q++;
+  if(d){const i=+d.dataset.d;cart[i].q--;if(cart[i].q<1)cart.splice(i,1)}
+  if(u||d)renderCart();
+});
+$('name').addEventListener('input',renderCart);
+$('city').addEventListener('change',renderCart);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Copiado ✓'}catch(e){$('copy').textContent='Selecciona el texto y cópialo'}setTimeout(()=>$('copy').textContent='Copiar mensaje',1500)});
+
+renderCats();renderGrid();renderCart();
+}
+</script>
+</body>
+</html>
